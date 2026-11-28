@@ -8,7 +8,7 @@
  *
  * @module
  */
-import type { Paragraph } from "./paragraph";
+import type { BlockRangeMarkup, Paragraph } from "./paragraph";
 import type { Table } from "./table";
 
 /**
@@ -18,8 +18,8 @@ import type { Table } from "./table";
  * @see {@link Footer}
  */
 export type IHeaderOptions = {
-    /** The content elements (paragraphs and tables) for the header/footer */
-    readonly children: readonly (Paragraph | Table)[];
+    /** The content elements (paragraphs and tables) for the header/footer, and bookmark markup between them */
+    readonly children: readonly (Paragraph | Table | BlockRangeMarkup)[];
 };
 
 /**

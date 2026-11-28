@@ -9,7 +9,7 @@
  */
 import { InitializableXmlComponent, type XmlComponent } from "@file/xml-components";
 
-import type { Paragraph } from "../paragraph";
+import type { BlockRangeMarkup, Paragraph } from "../paragraph";
 import type { Table } from "../table";
 import { HeaderAttributes } from "./header-attributes";
 
@@ -94,7 +94,7 @@ export class Header extends InitializableXmlComponent {
         return this.refId;
     }
 
-    public add(item: Paragraph | Table): void {
+    public add(item: Paragraph | Table | BlockRangeMarkup): void {
         this.root.push(item);
     }
 }

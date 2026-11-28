@@ -7,7 +7,7 @@
  */
 import { XmlComponent } from "@file/xml-components";
 
-import type { ConcreteHyperlink, Paragraph } from "../paragraph";
+import type { BlockRangeMarkup, ConcreteHyperlink, Paragraph } from "../paragraph";
 import type { Table } from "../table";
 import type { TableOfContents } from "../table-of-contents";
 import { Body } from "./body";
@@ -128,10 +128,10 @@ export class Document extends XmlComponent {
     /**
      * Adds a block-level element to the document body.
      *
-     * @param item - The element to add (paragraph, table, table of contents, or hyperlink)
+     * @param item - The element to add (paragraph, table, table of contents, hyperlink, or bookmark markup between blocks)
      * @returns The Document instance for method chaining
      */
-    public add(item: Paragraph | Table | TableOfContents | ConcreteHyperlink): Document {
+    public add(item: Paragraph | Table | TableOfContents | ConcreteHyperlink | BlockRangeMarkup): Document {
         this.body.push(item);
         return this;
     }
