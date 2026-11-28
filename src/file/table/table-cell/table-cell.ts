@@ -64,8 +64,8 @@ export class TableCell extends XmlComponent {
 
     public prepForXml(context: IContext): IXmlableObject | undefined {
         // Cells must end with a paragraph. Bookmark markup may follow it, as Word writes a bookmark
-        // end after the paragraph it closes
-        const lastBlock = this.root.findLast((child) => !isBlockRangeMarkup(child));
+        // end after the paragraph it closes. Not `findLast`: it is ES2023 and the build targets ES2015
+        const lastBlock = [...this.root].reverse().find((child) => !isBlockRangeMarkup(child));
         if (!(lastBlock instanceof Paragraph)) {
             this.root.push(new Paragraph({}));
         }
