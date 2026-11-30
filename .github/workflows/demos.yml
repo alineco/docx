@@ -226,3 +226,5 @@ jobs:
             # - uses: "./.github/actions/validate-docx"
             - run: npm run run-ts -- ./demo/100-table-look.ts
             # - uses: "./.github/actions/validate-docx"
+            - run: npm run run-ts -- ./demo/102-block-level-bookmarks.ts
+            - uses: "./.github/actions/validate-docx"
