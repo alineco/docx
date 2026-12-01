@@ -15,7 +15,7 @@ import type { HeaderFooterReferenceType } from "./document";
 import type { IViewWrapper } from "./document-wrapper";
 import { Footer } from "./footer/footer";
 import type { Media } from "./media";
-import type { Paragraph } from "./paragraph";
+import type { BlockRangeMarkup, Paragraph } from "./paragraph";
 import { Relationships } from "./relationships";
 import type { Table } from "./table";
 
@@ -61,7 +61,7 @@ export class FooterWrapper implements IViewWrapper {
         this.relationships = new Relationships();
     }
 
-    public add(item: Paragraph | Table): void {
+    public add(item: Paragraph | Table | BlockRangeMarkup): void {
         this.footer.add(item);
     }
 

@@ -157,3 +157,23 @@ export class BookmarkEnd extends XmlComponent {
         this.root.push(attributes);
     }
 }
+
+/**
+ * Bookmark markup that can sit between blocks or rows, not only inside a paragraph.
+ *
+ * OOXML allows range markup (`EG_RangeMarkupElements`) in the body, in a header or footer, in a
+ * table cell between its paragraphs and tables, and in a table between its rows. Word writes a
+ * bookmark end there when a bookmark ends after a whole paragraph, after the last row of a table,
+ * or between rows.
+ *
+ * @publicApi
+ */
+export type BlockRangeMarkup = BookmarkStart | BookmarkEnd;
+
+/**
+ * Whether a block-level child is bookmark markup rather than content.
+ *
+ * @publicApi
+ */
+export const isBlockRangeMarkup = (child: unknown): child is BlockRangeMarkup =>
+    child instanceof BookmarkStart || child instanceof BookmarkEnd;

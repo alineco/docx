@@ -21,6 +21,7 @@ import type { Footer, Header } from "./header";
 import { HeaderWrapper, type IDocumentHeader } from "./header-wrapper";
 import { Media } from "./media";
 import { Numbering } from "./numbering";
+import type { BlockRangeMarkup } from "./paragraph/links/bookmark";
 import { Comments } from "./paragraph/run/comment-run";
 import { CommentsExtended } from "./paragraph/run/comments-extended";
 import { CommentsExtensible } from "./paragraph/run/comments-extensible";
@@ -68,8 +69,8 @@ export type ISectionOptions = {
     };
     /** Section properties such as page size, margins, and orientation. */
     readonly properties?: ISectionPropertiesOptions;
-    /** Array of content elements (paragraphs, tables, etc.) for this section. */
-    readonly children: readonly FileChild[];
+    /** Array of content elements (paragraphs, tables, etc.) for this section, and bookmark markup between them. */
+    readonly children: readonly (FileChild | BlockRangeMarkup)[];
 };
 
 /**

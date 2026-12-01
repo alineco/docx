@@ -7,7 +7,7 @@
  */
 import { FileChild } from "@file/file-child";
 
-import type { AlignmentType } from "../paragraph";
+import { type AlignmentType, type BlockRangeMarkup, isBlockRangeMarkup } from "../paragraph";
 import { type ITableGridChangeOptions, TableGrid } from "./grid";
 import { TableCell, VerticalMergeType } from "./table-cell";
 import type { ITableCellSpacingProperties } from "./table-cell-spacing";
@@ -38,7 +38,8 @@ import type { ITableWidthProperties } from "./table-width";
  * @see {@link Table}
  */
 export type ITableOptions = {
-    readonly rows: readonly TableRow[];
+    /** The table's rows, and bookmark markup between them */
+    readonly rows: readonly (TableRow | BlockRangeMarkup)[];
     readonly width?: ITableWidthProperties;
     readonly columnWidths?: readonly number[];
     readonly columnWidthsRevision?: ITableGridChangeOptions;
@@ -93,10 +94,9 @@ export type ITableOptions = {
  */
 export class Table extends FileChild {
     public constructor({
-        rows,
+        rows: children,
         width,
-        // eslint-disable-next-line functional/immutable-data
-        columnWidths = Array<number>(Math.max(...rows.map((row) => row.CellCount))).fill(100),
+        columnWidths,
         columnWidthsRevision,
         margins,
         indent,
@@ -111,6 +111,11 @@ export class Table extends FileChild {
         revision,
     }: ITableOptions) {
         super("w:tbl");
+
+        // Bookmark markup between rows is written in place; the grid and row spans use the rows alone
+        const rows = children.filter((child): child is TableRow => !isBlockRangeMarkup(child));
+        // eslint-disable-next-line functional/immutable-data
+        const widths = columnWidths ?? Array<number>(Math.max(...rows.map((row) => row.CellCount))).fill(100);
 
         this.root.push(
             new TableProperties({
@@ -129,10 +134,10 @@ export class Table extends FileChild {
             }),
         );
 
-        this.root.push(new TableGrid(columnWidths, columnWidthsRevision));
+        this.root.push(new TableGrid(widths, columnWidthsRevision));
 
-        for (const row of rows) {
-            this.root.push(row);
+        for (const child of children) {
+            this.root.push(child);
         }
 
         rows.forEach((row, rowIndex) => {

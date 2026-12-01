@@ -5,7 +5,7 @@
  *
  * @module
  */
-import { Paragraph } from "@file/paragraph";
+import { type BlockRangeMarkup, Paragraph, isBlockRangeMarkup } from "@file/paragraph";
 import { type IContext, type IXmlableObject, XmlComponent } from "@file/xml-components";
 
 import type { Table } from "../table";
@@ -17,8 +17,8 @@ import { type ITableCellPropertiesOptions, TableCellProperties } from "./table-c
  * @see {@link TableCell}
  */
 export type ITableCellOptions = {
-    /** Array of Paragraph or nested Table elements that make up the cell content */
-    readonly children: readonly (Paragraph | Table)[];
+    /** Array of Paragraph or nested Table elements that make up the cell content, and bookmark markup between them */
+    readonly children: readonly (Paragraph | Table | BlockRangeMarkup)[];
 } & ITableCellPropertiesOptions;
 
 /**
@@ -63,8 +63,10 @@ export class TableCell extends XmlComponent {
     }
 
     public prepForXml(context: IContext): IXmlableObject | undefined {
-        // Cells must end with a paragraph
-        if (!(this.root[this.root.length - 1] instanceof Paragraph)) {
+        // Cells must end with a paragraph. Bookmark markup may follow it, as Word writes a bookmark
+        // end after the paragraph it closes. Not `findLast`: it is ES2023 and the build targets ES2015
+        const lastBlock = [...this.root].reverse().find((child) => !isBlockRangeMarkup(child));
+        if (!(lastBlock instanceof Paragraph)) {
             this.root.push(new Paragraph({}));
         }
         return super.prepForXml(context);
