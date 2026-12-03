@@ -257,11 +257,27 @@ describe("Comments", () => {
             });
         });
 
-        it("should not have ThreadData when no parentId is used", () => {
+        it("should not have ThreadData when neither parentId nor resolved is used", () => {
             const component = new Comments({
-                children: [{ id: 0, children: [new Paragraph("comment")], date: new Date("1999-01-01T00:00:00.000Z") }],
+                children: [
+                    { id: 0, children: [new Paragraph("comment")], date: new Date("1999-01-01T00:00:00.000Z") },
+                    { id: 1, children: [new Paragraph("comment")], date: new Date("1999-01-01T00:00:00.000Z"), resolved: false },
+                ],
             });
             expect(component.ThreadData).to.be.undefined;
+        });
+
+        it("should produce ThreadData for a resolved comment without replies", () => {
+            const component = new Comments({
+                children: [
+                    { id: 0, children: [new Paragraph("resolved")], date: new Date("1999-01-01T00:00:00.000Z"), resolved: true },
+                    { id: 1, children: [new Paragraph("open")], date: new Date("1999-01-01T00:00:00.000Z"), resolved: false },
+                ],
+            });
+            expect(component.ThreadData).to.deep.equal([
+                { paraId: "00000001", parentParaId: undefined, done: true },
+                { paraId: "00000002", parentParaId: undefined, done: false },
+            ]);
         });
 
         it("should produce ThreadData when parentId is used", () => {

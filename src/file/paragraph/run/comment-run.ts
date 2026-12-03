@@ -455,8 +455,8 @@ export class Comments extends XmlComponent {
                 dateUtc: child.date.toISOString(),
             }));
 
-            const hasThreading = resolvedChildren.some((child) => child.parentId !== undefined);
-            if (hasThreading) {
+            const hasThreadData = resolvedChildren.some((child) => child.parentId !== undefined || child.resolved);
+            if (hasThreadData) {
                 this.threadData = resolvedChildren.map((child) => ({
                     paraId: idToParaId.get(child.id)!,
                     parentParaId: child.parentId !== undefined ? idToParaId.get(child.parentId) : undefined,
